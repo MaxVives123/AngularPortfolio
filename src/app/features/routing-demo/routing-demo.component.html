@@ -1,0 +1,86 @@
+<div class="routing-demo-container fade-in">
+  <div class="container">
+    <div class="page-header">
+      <h1>🗺️ Routing y Navegación</h1>
+      <p>Lazy loading, guards, y navegación programática</p>
+    </div>
+
+    <div class="card">
+      <h2>✅ Características Implementadas</h2>
+      <div class="features-list">
+        <div class="feature-item">
+          <span class="icon">📦</span>
+          <div>
+            <h3>Lazy Loading</h3>
+            <p>Todos los módulos de features usan lazy loading con loadChildren</p>
+            <pre><code>loadChildren: () => import('./features/portfolio/portfolio.module')
+  .then(m => m.PortfolioModule)</code></pre>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <span class="icon">🛡️</span>
+          <div>
+            <h3>Route Guards</h3>
+            <p>AuthGuard implementado para proteger rutas</p>
+            <pre><code>canActivate: [AuthGuard]</code></pre>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <span class="icon">🔗</span>
+          <div>
+            <h3>Navegación</h3>
+            <p>RouterLink y navegación programática con Router service</p>
+            <pre><code>this.router.navigate(['/portfolio']);</code></pre>
+          </div>
+        </div>
+
+        <div class="feature-item">
+          <span class="icon">⭐</span>
+          <div>
+            <h3>RouterLinkActive</h3>
+            <p>Aplicar estilos a enlaces activos automáticamente</p>
+            <pre><code>routerLinkActive="active"</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🧭 Prueba de Navegación</h2>
+      <p>Navega a diferentes secciones usando el Router service:</p>
+      <div class="nav-buttons">
+        <button class="btn btn-primary" (click)="navigateTo('/')">Home</button>
+        <button class="btn btn-primary" (click)="navigateTo('/portfolio')">Portfolio</button>
+        <button class="btn btn-primary" (click)="navigateTo('/components')">Componentes</button>
+        <button class="btn btn-primary" (click)="navigateTo('/forms')">Formularios</button>
+        <button class="btn btn-primary" (click)="navigateTo('/state')">Estado</button>
+      </div>
+    </div>
+
+    <div class="card explanation-card">
+      <h2>📚 Estructura de Routing</h2>
+      <pre><code>const routes: Routes = [
+  &#123;
+    path: '',
+    component: HomeComponent
+  &#125;,
+  &#123;
+    path: 'portfolio',
+    loadChildren: () => import('./features/portfolio/portfolio.module')
+      .then(m => m.PortfolioModule)
+  &#125;,
+  &#123;
+    path: 'protected',
+    component: ProtectedComponent,
+    canActivate: [AuthGuard]
+  &#125;,
+  &#123;
+    path: '**',
+    component: NotFoundComponent
+  &#125;
+];</code></pre>
+    </div>
+  </div>
+</div>

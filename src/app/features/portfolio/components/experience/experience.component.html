@@ -1,0 +1,37 @@
+<div class="experience-section">
+  <div class="section-intro card">
+    <h2>Experiencia Profesional</h2>
+    <p>Mi trayectoria como desarrollador de software</p>
+  </div>
+
+  <div class="timeline">
+    <div *ngFor="let exp of experiences; let i = index" class="timeline-item" [class.fade-in]="true">
+      <div class="timeline-marker">{{ i + 1 }}</div>
+      <div class="timeline-content card">
+        <div class="experience-header">
+          <div>
+            <h3>{{ exp.position }}</h3>
+            <h4>{{ exp.company }}</h4>
+          </div>
+          <span class="period-badge">{{ exp.period }}</span>
+        </div>
+
+        <p class="description">{{ exp.description }}</p>
+
+        <div class="achievements">
+          <h5>Logros principales:</h5>
+          <ul>
+            <li *ngFor="let achievement of exp.achievements">{{ achievement }}</li>
+          </ul>
+        </div>
+
+        <div class="technologies">
+          <h5>Tecnologías utilizadas:</h5>
+          <div class="tech-tags">
+            <span *ngFor="let tech of exp.technologies" class="badge">{{ tech }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

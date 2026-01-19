@@ -1,0 +1,149 @@
+.state-demo-container {
+  padding: 2rem 0;
+}
+
+.page-header {
+  text-align: center;
+  margin-bottom: 3rem;
+
+  h1 {
+    color: var(--primary-color);
+    font-size: 2.5rem;
+  }
+}
+
+.counter-display {
+  background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+  padding: 3rem;
+  border-radius: var(--border-radius);
+  margin: 1.5rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.counter-value {
+  font-size: 5rem;
+  font-weight: 700;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.button-group {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.info-box {
+  background-color: #e3f2fd;
+  padding: 1rem;
+  border-radius: var(--border-radius);
+  border-left: 4px solid var(--primary-color);
+
+  p {
+    margin: 0.5rem 0;
+    color: var(--text-primary);
+  }
+}
+
+.items-list {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.item-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: #f8f9fa;
+  border-radius: var(--border-radius);
+  margin-bottom: 0.75rem;
+  transition: var(--transition);
+
+  &:hover {
+    background-color: #e9ecef;
+    transform: translateX(5px);
+  }
+}
+
+.item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+
+  strong {
+    color: var(--text-primary);
+  }
+
+  .item-time {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+}
+
+.btn-remove {
+  background-color: var(--error-color);
+  color: white;
+  border: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: var(--transition);
+
+  &:hover {
+    background-color: #d32f2f;
+    transform: scale(1.1);
+  }
+}
+
+.no-items {
+  text-align: center;
+  padding: 3rem;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+.explanation-card {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+
+  h2 {
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+}
+
+.patterns-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.pattern-item {
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: var(--border-radius);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  h3 {
+    color: var(--secondary-color);
+    margin-bottom: 0.75rem;
+  }
+
+  p {
+    color: var(--text-secondary);
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+
+  pre {
+    margin: 0;
+    font-size: 0.8rem;
+  }
+}

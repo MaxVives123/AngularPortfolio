@@ -1,0 +1,77 @@
+<div class="state-demo-container fade-in">
+  <div class="container">
+    <div class="page-header">
+      <h1>📊 Gestión de Estado</h1>
+      <p>Estado compartido con BehaviorSubject y Observable patterns</p>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h2>Estado: Counter</h2>
+        <p>Contador compartido usando BehaviorSubject</p>
+        <div class="counter-display">
+          <div class="counter-value">
+            {{ counter$ | async }}
+          </div>
+        </div>
+        <div class="button-group">
+          <button class="btn btn-secondary" (click)="decrement()">-</button>
+          <button class="btn btn-outline" (click)="reset()">Reset</button>
+          <button class="btn btn-secondary" (click)="increment()">+</button>
+        </div>
+        <div class="info-box">
+          <p>💡 El estado se comparte entre todos los componentes</p>
+          <p>🔄 Se usa BehaviorSubject + Observable</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Estado: Lista de Items</h2>
+        <p>Gestión de lista reactiva</p>
+        <button class="btn btn-primary mb-1" (click)="addItem()">
+          Agregar Item
+        </button>
+        <div class="items-list">
+          <div *ngFor="let item of items$ | async" class="item-card">
+            <div class="item-info">
+              <strong>{{ item.name }}</strong>
+              <span class="item-time">{{ item.timestamp | date:'short' }}</span>
+            </div>
+            <button class="btn-remove" (click)="removeItem(item.id)">×</button>
+          </div>
+          <div *ngIf="(items$ | async)?.length === 0" class="no-items">
+            No hay items. Agrega uno!
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card explanation-card">
+      <h2>📚 Patrones de Gestión de Estado</h2>
+      <div class="patterns-grid">
+        <div class="pattern-item">
+          <h3>BehaviorSubject</h3>
+          <p>Mantiene el último valor emitido y lo emite inmediatamente a nuevos suscriptores</p>
+          <pre><code>private counterSubject = new BehaviorSubject&lt;number&gt;(0);
+counter$ = this.counterSubject.asObservable();</code></pre>
+        </div>
+        <div class="pattern-item">
+          <h3>Observable Pattern</h3>
+          <p>Exponer el estado como Observable para mantener encapsulamiento</p>
+          <pre><code>// Solo lectura para componentes
+counter$ = this.counterSubject.asObservable();
+
+// Métodos para modificar
+incrementCounter() &#123;
+  this.counterSubject.next(value + 1);
+&#125;</code></pre>
+        </div>
+        <div class="pattern-item">
+          <h3>Async Pipe</h3>
+          <p>Suscripción automática y unsuscribe en componentes</p>
+          <pre><code>&lt;div&gt;&#123;&#123; counter$ | async &#125;&#125;&lt;/div&gt;</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

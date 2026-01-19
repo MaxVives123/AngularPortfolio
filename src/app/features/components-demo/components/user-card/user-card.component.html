@@ -1,0 +1,58 @@
+<div class="viewchild-container">
+  <div class="component-box parent-box">
+    <h3>👨‍💼 Componente Padre (con &#64;ViewChild)</h3>
+    
+    <div class="controls">
+      <div class="control-group">
+        <label>Nuevo Nombre:</label>
+        <input type="text" [(ngModel)]="newName" placeholder="Nombre">
+      </div>
+      <div class="control-group">
+        <label>Nuevo Email:</label>
+        <input type="email" [(ngModel)]="newEmail" placeholder="Email">
+      </div>
+      <div class="button-group">
+        <button class="btn btn-primary" (click)="updateUserData()">
+          Actualizar Usuario
+        </button>
+        <button class="btn btn-secondary" (click)="toggleUserStatus()">
+          Cambiar Estado
+        </button>
+        <button class="btn btn-outline" (click)="getUserInfo()">
+          Obtener Info
+        </button>
+      </div>
+    </div>
+
+    <div class="log-panel">
+      <h5>📋 Log de acciones:</h5>
+      <div class="log-items">
+        <p *ngFor="let entry of log" class="log-entry">{{ entry }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow-down">⬇️</div>
+
+  <div class="component-box child-box">
+    <h3>👶 Componente Hijo (accedido con ViewChild)</h3>
+    <app-user-info></app-user-info>
+    <div class="info-box">
+      <p>💡 El padre accede directamente a propiedades y métodos del hijo</p>
+    </div>
+  </div>
+
+  <div class="code-example">
+    <h4>📝 Código de ejemplo:</h4>
+    <div class="code-section">
+      <p><strong>Parent Component:</strong></p>
+      <pre><code>&#64;ViewChild(UserInfoComponent) userInfo!: UserInfoComponent;
+
+ngAfterViewInit() &#123;
+  // Ahora podemos acceder al hijo
+  this.userInfo.toggleStatus();
+  console.log(this.userInfo.userName);
+&#125;</code></pre>
+    </div>
+  </div>
+</div>

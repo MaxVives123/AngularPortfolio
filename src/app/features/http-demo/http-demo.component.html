@@ -1,0 +1,116 @@
+<div class="http-demo-container fade-in">
+  <div class="container">
+    <div class="page-header">
+      <h1>🌐 HTTP y APIs</h1>
+      <p>HttpClient, Interceptors y manejo de peticiones</p>
+    </div>
+
+    <div class="card">
+      <h2>API Service Demo</h2>
+      <p>Consumo de API simulada con HttpClient</p>
+      
+      <div class="action-buttons">
+        <button class="btn btn-primary" (click)="loadUsers()" [disabled]="loading">
+          {{ loading ? 'Cargando...' : 'Recargar Usuarios' }}
+        </button>
+        <button class="btn btn-secondary" (click)="createUser()">
+          Crear Usuario
+        </button>
+        <button class="btn btn-outline" (click)="simulateError()">
+          Simular Error
+        </button>
+      </div>
+
+      <div *ngIf="error" class="error-alert">
+        ⚠️ {{ error }}
+      </div>
+
+      <div *ngIf="loading" class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Cargando datos...</p>
+      </div>
+
+      <div *ngIf="!loading && users.length > 0" class="users-grid">
+        <div *ngFor="let user of users" class="user-card">
+          <div class="user-avatar">{{ user.name.charAt(0) }}</div>
+          <div class="user-info">
+            <h4>{{ user.name }}</h4>
+            <p>{{ user.email }}</p>
+            <span class="user-role">{{ user.role }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h2>✅ Interceptors Implementados</h2>
+        <div class="interceptor-list">
+          <div class="interceptor-item">
+            <span class="icon">🔐</span>
+            <div>
+              <h4>AuthInterceptor</h4>
+              <p>Agrega token de autorización a todas las peticiones</p>
+            </div>
+          </div>
+          <div class="interceptor-item">
+            <span class="icon">⏳</span>
+            <div>
+              <h4>LoadingInterceptor</h4>
+              <p>Muestra indicador de carga durante peticiones</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>📚 Métodos HTTP</h2>
+        <div class="http-methods">
+          <div class="method-item">
+            <span class="method get">GET</span>
+            <p>Obtener datos</p>
+          </div>
+          <div class="method-item">
+            <span class="method post">POST</span>
+            <p>Crear recursos</p>
+          </div>
+          <div class="method-item">
+            <span class="method put">PUT</span>
+            <p>Actualizar recursos</p>
+          </div>
+          <div class="method-item">
+            <span class="method delete">DELETE</span>
+            <p>Eliminar recursos</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card explanation-card">
+      <h2>📚 Ejemplo de HttpClient</h2>
+      <pre><code>import &#123; HttpClient &#125; from '&#64;angular/common/http';
+
+&#64;Injectable(&#123; providedIn: 'root' &#125;)
+export class ApiService &#123;
+  
+  constructor(private http: HttpClient) &#123;&#125;
+  
+  getUsers(): Observable&lt;User[]&gt; &#123;
+    return this.http.get&lt;User[]&gt;('/api/users');
+  &#125;
+  
+  createUser(user: User): Observable&lt;User&gt; &#123;
+    return this.http.post&lt;User&gt;('/api/users', user);
+  &#125;
+  
+  updateUser(id: number, user: User): Observable&lt;User&gt; &#123;
+    return this.http.put&lt;User&gt;(`/api/users/$&#123;id&#125;`, user);
+  &#125;
+  
+  deleteUser(id: number): Observable&lt;void&gt; &#123;
+    return this.http.delete&lt;void&gt;(`/api/users/$&#123;id&#125;`);
+  &#125;
+&#125;</code></pre>
+    </div>
+  </div>
+</div>

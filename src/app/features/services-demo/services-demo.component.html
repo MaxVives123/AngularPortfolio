@@ -1,0 +1,60 @@
+<div class="services-demo-container fade-in">
+  <div class="container">
+    <div class="page-header">
+      <h1>⚙️ Servicios e Inyección de Dependencias</h1>
+      <p>Servicios singleton, providers y dependency injection</p>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h2>DataService</h2>
+        <p>Servicio para gestionar datos (providedIn: 'root')</p>
+        <button class="btn btn-primary mb-1" (click)="addItem()">Agregar Item</button>
+        <button class="btn btn-secondary" (click)="loadData()">Recargar Datos</button>
+        <div class="data-list">
+          <div *ngFor="let item of data" class="data-item">
+            <span class="item-id">{{ item.id }}</span>
+            <span class="item-name">{{ item.name }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>LoggerService</h2>
+        <p>Servicio para registrar logs de la aplicación</p>
+        <button class="btn btn-outline" (click)="clearLogs()">Limpiar Logs</button>
+        <div class="logs-container">
+          <div *ngFor="let log of logs" class="log-entry">{{ log }}</div>
+          <div *ngIf="logs.length === 0" class="no-logs">No hay logs</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card explanation-card">
+      <h2>📚 Conceptos de Inyección de Dependencias</h2>
+      <div class="concepts-grid">
+        <div class="concept-item">
+          <h3>providedIn: 'root'</h3>
+          <p>Servicio singleton disponible en toda la aplicación</p>
+          <pre><code>&#64;Injectable(&#123;
+  providedIn: 'root'
+&#125;)</code></pre>
+        </div>
+        <div class="concept-item">
+          <h3>Constructor Injection</h3>
+          <p>Angular inyecta automáticamente las dependencias</p>
+          <pre><code>constructor(
+  private service: MyService
+) &#123;&#125;</code></pre>
+        </div>
+        <div class="concept-item">
+          <h3>Providers</h3>
+          <p>Configurar providers a nivel de módulo o componente</p>
+          <pre><code>providers: [
+  MyService
+]</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,50 @@
+<div class="counter-container">
+  <div class="component-box child-box">
+    <h3>👶 Componente Hijo (Counter)</h3>
+    <div class="counter-display">
+      <button class="btn btn-secondary" (click)="decrement()">-</button>
+      <span class="counter-value">{{ counter }}</span>
+      <button class="btn btn-secondary" (click)="increment()">+</button>
+    </div>
+    <button class="btn btn-outline" (click)="reset()">
+      Reset
+    </button>
+    <div class="info-box">
+      <p>💡 Este componente emite eventos con &#64;Output()</p>
+      <p>📤 Eventos emitidos: {{ parentReceivedCount }}</p>
+    </div>
+  </div>
+
+  <div class="arrow-up">⬆️</div>
+
+  <div class="component-box parent-box">
+    <h3>👨‍💼 Componente Padre (recibe eventos)</h3>
+    <div class="parent-display">
+      <p><strong>Último valor recibido del hijo:</strong> {{ counter }}</p>
+      <p><strong>Total de eventos recibidos:</strong> {{ parentReceivedCount }}</p>
+      <div class="info-box">
+        <p>✅ El padre escucha los eventos con (counterChanged)</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="code-example">
+    <h4>📝 Código de ejemplo:</h4>
+    <div class="code-section">
+      <p><strong>Child Component:</strong></p>
+      <pre><code>&#64;Output() counterChanged = new EventEmitter&lt;number&gt;();
+
+increment() &#123;
+  this.counter++;
+  this.counterChanged.emit(this.counter);
+&#125;</code></pre>
+    </div>
+    <div class="code-section">
+      <p><strong>Parent Template:</strong></p>
+      <pre><code>&lt;app-counter 
+  (counterChanged)="onCounterChange($event)"
+  (counterReset)="onReset()"&gt;
+&lt;/app-counter&gt;</code></pre>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,86 @@
+<div class="directives-demo-container fade-in">
+  <div class="container">
+    <div class="page-header">
+      <h1>✨ Directivas</h1>
+      <p>Directivas estructurales (*ngIf, *ngFor, *ngSwitch) y de atributo</p>
+    </div>
+
+    <div class="demo-section">
+      <div class="card">
+        <h2>1. *ngIf - Directiva Estructural</h2>
+        <p>Renderiza condicionalmente elementos en el DOM</p>
+        <button class="btn btn-primary" (click)="showContent = !showContent">
+          {{ showContent ? 'Ocultar' : 'Mostrar' }} Contenido
+        </button>
+        <div *ngIf="showContent" class="content-box">
+          <p>✅ Este contenido se muestra/oculta con *ngIf</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-section">
+      <div class="card">
+        <h2>2. *ngFor - Iteración de Listas</h2>
+        <p>Itera sobre arrays y crea elementos dinámicamente</p>
+        <div class="items-grid">
+          <div *ngFor="let item of items; let i = index" class="item-card">
+            <span class="item-number">{{ i + 1 }}</span>
+            <span class="item-name">{{ item }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-section">
+      <div class="card">
+        <h2>3. *ngSwitch - Condicional Múltiple</h2>
+        <p>Muestra diferentes contenidos basados en una condición</p>
+        <div class="switch-controls">
+          <button *ngFor="let item of items" 
+                  class="btn" 
+                  [class.btn-primary]="selectedFramework === item"
+                  [class.btn-outline]="selectedFramework !== item"
+                  (click)="selectedFramework = item">
+            {{ item }}
+          </button>
+        </div>
+        <div [ngSwitch]="selectedFramework" class="switch-content">
+          <div *ngSwitchCase="'Angular'" class="framework-info">
+            <h3>🅰️ Angular</h3>
+            <p>Framework completo desarrollado por Google</p>
+          </div>
+          <div *ngSwitchCase="'React'" class="framework-info">
+            <h3>⚛️ React</h3>
+            <p>Biblioteca de UI desarrollada por Facebook</p>
+          </div>
+          <div *ngSwitchCase="'Vue'" class="framework-info">
+            <h3>💚 Vue</h3>
+            <p>Framework progresivo para construir interfaces</p>
+          </div>
+          <div *ngSwitchCase="'Svelte'" class="framework-info">
+            <h3>🔥 Svelte</h3>
+            <p>Compilador que genera código optimizado</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="demo-section">
+      <div class="card">
+        <h2>4. Directivas de Atributo Personalizadas</h2>
+        <p>Directivas appHighlight y appTooltip (definidas en shared)</p>
+        <div class="directive-examples">
+          <div class="example-box" appHighlight="#ffeb3b">
+            <p>Pasa el mouse aquí (Highlight amarillo)</p>
+          </div>
+          <div class="example-box" appHighlight="#ff9800">
+            <p>Pasa el mouse aquí (Highlight naranja)</p>
+          </div>
+          <button class="btn btn-primary" appTooltip="¡Este es un tooltip!" tooltipPosition="top">
+            Hover para ver tooltip
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

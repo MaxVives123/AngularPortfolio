@@ -1,0 +1,44 @@
+<div class="parent-container">
+  <div class="component-box parent-box">
+    <h3>👨‍💼 Componente Padre</h3>
+    <div class="data-display">
+      <p><strong>Mensaje:</strong> {{ parentMessage }}</p>
+      <p><strong>Nombre:</strong> {{ userName }}</p>
+      <p><strong>Edad:</strong> {{ userAge }}</p>
+      <p><strong>Rol:</strong> {{ userRole }}</p>
+    </div>
+    <button class="btn btn-primary" (click)="updateMessage()">
+      Actualizar Mensaje
+    </button>
+  </div>
+
+  <div class="arrow-down">⬇️</div>
+
+  <div class="component-box child-box">
+    <h3>👶 Componente Hijo</h3>
+    <app-child 
+      [message]="parentMessage"
+      [name]="userName"
+      [age]="userAge"
+      [role]="userRole">
+    </app-child>
+  </div>
+
+  <div class="code-example">
+    <h4>📝 Código de ejemplo:</h4>
+    <div class="code-section">
+      <p><strong>Parent Component:</strong></p>
+      <pre><code>&lt;app-child 
+  [message]="parentMessage"
+  [name]="userName"
+  [age]="userAge"&gt;
+&lt;/app-child&gt;</code></pre>
+    </div>
+    <div class="code-section">
+      <p><strong>Child Component:</strong></p>
+      <pre><code>&#64;Input() message: string = '';
+&#64;Input() name: string = '';
+&#64;Input() age: number = 0;</code></pre>
+    </div>
+  </div>
+</div>

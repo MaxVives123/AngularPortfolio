@@ -1,0 +1,37 @@
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Angular Portfolio</h3>
+        <p>Demostración de funcionalidades Angular y Portfolio personal</p>
+      </div>
+
+      <div class="footer-section">
+        <h4>Enlaces rápidos</h4>
+        <ul>
+          <li><a routerLink="/">Inicio</a></li>
+          <li><a routerLink="/portfolio">Portfolio</a></li>
+          <li><a routerLink="/components">Componentes</a></li>
+          <li><a routerLink="/forms">Formularios</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-section">
+        <h4>Conecta conmigo</h4>
+        <div class="social-links">
+          <a *ngFor="let link of socialLinks" 
+             [href]="link.url" 
+             target="_blank" 
+             rel="noopener noreferrer"
+             class="social-link">
+            {{ link.name }}
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; {{ currentYear }} Max Vives. Todos los derechos reservados.</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,42 @@
+<div class="portfolio-container fade-in">
+  <div class="container">
+    <div class="portfolio-header">
+      <h1>Portfolio Personal</h1>
+      <p>Información profesional, experiencia, habilidades y proyectos</p>
+    </div>
+
+    <div class="portfolio-nav">
+      <button 
+        class="nav-btn"
+        [class.active]="activeSection === 'profile'"
+        (click)="setActiveSection('profile')">
+        📋 Perfil
+      </button>
+      <button 
+        class="nav-btn"
+        [class.active]="activeSection === 'experience'"
+        (click)="setActiveSection('experience')">
+        💼 Experiencia
+      </button>
+      <button 
+        class="nav-btn"
+        [class.active]="activeSection === 'skills'"
+        (click)="setActiveSection('skills')">
+        🎯 Habilidades
+      </button>
+      <button 
+        class="nav-btn"
+        [class.active]="activeSection === 'projects'"
+        (click)="setActiveSection('projects')">
+        🚀 Proyectos
+      </button>
+    </div>
+
+    <div class="portfolio-content">
+      <app-profile *ngIf="activeSection === 'profile'"></app-profile>
+      <app-experience *ngIf="activeSection === 'experience'"></app-experience>
+      <app-skills *ngIf="activeSection === 'skills'"></app-skills>
+      <app-projects *ngIf="activeSection === 'projects'"></app-projects>
+    </div>
+  </div>
+</div>

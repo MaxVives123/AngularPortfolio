@@ -1,0 +1,63 @@
+<div class="home-container fade-in">
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>Angular Portfolio</h1>
+        <h2>Demostración de Funcionalidades Angular</h2>
+        <p class="hero-description">
+          Aplicación práctica que muestra ejemplos claros de todas las funcionalidades clave 
+          de Angular, perfecta para entrevistas técnicas y repaso de conceptos.
+        </p>
+        <div class="hero-actions">
+          <a routerLink="/portfolio" class="btn btn-primary">Ver Portfolio</a>
+          <a routerLink="/components" class="btn btn-outline">Explorar Ejemplos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="container">
+      <h2 class="text-center mb-2">Funcionalidades Implementadas</h2>
+      <p class="text-center mb-2" style="color: var(--text-secondary); max-width: 600px; margin-left: auto; margin-right: auto;">
+        Cada sección incluye ejemplos prácticos, código comentado y explicaciones detalladas
+      </p>
+      
+      <div class="features-grid grid grid-3">
+        <div *ngFor="let feature of features" class="feature-card card">
+          <div class="feature-icon">{{ feature.icon }}</div>
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.description }}</p>
+          <a [routerLink]="feature.route" class="btn btn-primary">
+            Explorar
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <div class="container">
+      <div class="card">
+        <h2>Sobre este Proyecto</h2>
+        <p>
+          Esta aplicación fue desarrollada como una herramienta de estudio y demostración 
+          de las principales funcionalidades de Angular que suelen ser preguntadas en 
+          entrevistas técnicas.
+        </p>
+        <p>
+          Cada sección está diseñada para mostrar de forma clara y práctica cómo 
+          implementar correctamente diferentes características del framework, siguiendo 
+          las mejores prácticas y patrones recomendados por la comunidad.
+        </p>
+        <div class="tech-stack">
+          <span class="badge">Angular 17</span>
+          <span class="badge">TypeScript</span>
+          <span class="badge">RxJS</span>
+          <span class="badge">SCSS</span>
+          <span class="badge">Responsive Design</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

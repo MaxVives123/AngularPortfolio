@@ -1,0 +1,79 @@
+<div class="components-demo-container fade-in">
+  <div class="container">
+    <div class="page-header">
+      <h1>🧩 Comunicación entre Componentes</h1>
+      <p>Ejemplos de &#64;Input, &#64;Output, ViewChild y comunicación padre-hijo</p>
+    </div>
+
+    <div class="demo-section">
+      <div class="card">
+        <div class="section-header">
+          <h2>1. &#64;Input - Pasar datos del Padre al Hijo</h2>
+          <span class="badge">&#64;Input()</span>
+        </div>
+        <p class="section-description">
+          Usando <code>&#64;Input()</code> podemos pasar datos desde un componente padre 
+          hacia un componente hijo a través de property binding.
+        </p>
+        <app-parent></app-parent>
+      </div>
+    </div>
+
+    <div class="demo-section">
+      <div class="card">
+        <div class="section-header">
+          <h2>2. &#64;Output - Emitir eventos del Hijo al Padre</h2>
+          <span class="badge">&#64;Output()</span>
+        </div>
+        <p class="section-description">
+          Con <code>&#64;Output()</code> y <code>EventEmitter</code>, el componente hijo 
+          puede emitir eventos que el padre puede escuchar y manejar.
+        </p>
+        <app-counter></app-counter>
+      </div>
+    </div>
+
+    <div class="demo-section">
+      <div class="card">
+        <div class="section-header">
+          <h2>3. ViewChild - Acceso directo al componente hijo</h2>
+          <span class="badge">&#64;ViewChild()</span>
+        </div>
+        <p class="section-description">
+          <code>&#64;ViewChild</code> permite al componente padre acceder directamente 
+          a propiedades y métodos del componente hijo.
+        </p>
+        <app-user-card></app-user-card>
+      </div>
+    </div>
+
+    <div class="card explanation-card">
+      <h2>📚 Conceptos Clave</h2>
+      <div class="concepts-grid">
+        <div class="concept-item">
+          <h3>&#64;Input()</h3>
+          <p>Decorador que marca una propiedad como input, permitiendo recibir datos del padre.</p>
+          <pre><code>&#64;Input() userName: string;</code></pre>
+        </div>
+        
+        <div class="concept-item">
+          <h3>&#64;Output()</h3>
+          <p>Decorador para emitir eventos personalizados usando EventEmitter.</p>
+          <pre><code>&#64;Output() dataChange = new EventEmitter&lt;string&gt;();</code></pre>
+        </div>
+        
+        <div class="concept-item">
+          <h3>&#64;ViewChild()</h3>
+          <p>Accede a un componente hijo o elemento del DOM en el template.</p>
+          <pre><code>&#64;ViewChild(ChildComponent) child!: ChildComponent;</code></pre>
+        </div>
+        
+        <div class="concept-item">
+          <h3>EventEmitter</h3>
+          <p>Clase de Angular para emitir eventos personalizados.</p>
+          <pre><code>this.dataChange.emit(newValue);</code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

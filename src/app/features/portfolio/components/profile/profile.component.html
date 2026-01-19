@@ -1,0 +1,59 @@
+<div class="profile-section">
+  <div class="card profile-card">
+    <div class="profile-header">
+      <div class="avatar">{{ profile.name.charAt(0) }}</div>
+      <div class="profile-info">
+        <h2>{{ profile.name }}</h2>
+        <p class="title">{{ profile.title }}</p>
+        <p class="location">📍 {{ profile.location }}</p>
+      </div>
+    </div>
+
+    <div class="profile-details">
+      <h3>Sobre mí</h3>
+      <p class="summary">{{ profile.summary }}</p>
+    </div>
+
+    <div class="profile-contact">
+      <h3>Contacto</h3>
+      <div class="contact-items">
+        <div class="contact-item">
+          <strong>LinkedIn:</strong>
+          <a [href]="profile.linkedin" target="_blank" rel="noopener noreferrer">
+            Ver perfil
+          </a>
+        </div>
+        <div class="contact-item">
+          <strong>GitHub:</strong>
+          <a [href]="profile.github" target="_blank" rel="noopener noreferrer">
+            Ver repositorios
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Certificaciones</h3>
+    <ul class="goals-list">
+      <li>UiPath Academy Automation Developer Associate Training (Julio 2024)</li>
+      <li>UiPath Academy Automation Explorer Training (Junio 2024)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Educación</h3>
+    <div class="education-item">
+      <h4>Universitat Politècnica de Catalunya</h4>
+      <p><strong>Ingeniería en Computer Science</strong></p>
+      <p class="education-period">Septiembre 2018 - Junio 2024</p>
+      <div class="education-skills">
+        <span class="badge">React.js</span>
+        <span class="badge">Desarrollo Full Stack</span>
+        <span class="badge">Angular</span>
+        <span class="badge">TypeScript</span>
+        <span class="badge">SQL</span>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,140 @@
+<div class="forms-demo-container fade-in">
+  <div class="container">
+    <div class="page-header">
+      <h1>📝 Formularios</h1>
+      <p>Template-driven Forms y Reactive Forms con validaciones</p>
+    </div>
+
+    <div class="grid grid-2">
+      <!-- Template-driven Form -->
+      <div class="card">
+        <h2>Template-driven Form</h2>
+        <p>Formulario basado en plantillas con ngModel</p>
+        <form #templateForm="ngForm" (ngSubmit)="onTemplateDrivenSubmit(templateForm)" class="form">
+          <div class="form-group">
+            <label>Nombre:</label>
+            <input 
+              type="text" 
+              name="name" 
+              [(ngModel)]="userModel.name" 
+              required 
+              minlength="3"
+              #name="ngModel">
+            <div *ngIf="name.invalid && name.touched" class="error-message">
+              <span *ngIf="name.errors?.['required']">El nombre es requerido</span>
+              <span *ngIf="name.errors?.['minlength']">Mínimo 3 caracteres</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Email:</label>
+            <input 
+              type="email" 
+              name="email" 
+              [(ngModel)]="userModel.email" 
+              required 
+              email
+              #email="ngModel">
+            <div *ngIf="email.invalid && email.touched" class="error-message">
+              <span *ngIf="email.errors?.['required']">El email es requerido</span>
+              <span *ngIf="email.errors?.['email']">Email inválido</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Mensaje:</label>
+            <textarea 
+              name="message" 
+              [(ngModel)]="userModel.message" 
+              rows="4"
+              required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" [disabled]="templateForm.invalid">
+            Enviar (Template-driven)
+          </button>
+        </form>
+      </div>
+
+      <!-- Reactive Form -->
+      <div class="card">
+        <h2>Reactive Form</h2>
+        <p>Formulario reactivo con FormBuilder</p>
+        <form [formGroup]="contactForm" (ngSubmit)="onReactiveSubmit()" class="form">
+          <div class="form-group">
+            <label>Nombre:</label>
+            <input type="text" formControlName="firstName">
+            <div *ngIf="submitted && f['firstName'].errors" class="error-message">
+              <span *ngIf="f['firstName'].errors['required']">El nombre es requerido</span>
+              <span *ngIf="f['firstName'].errors['minlength']">Mínimo 2 caracteres</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Apellido:</label>
+            <input type="text" formControlName="lastName">
+            <div *ngIf="submitted && f['lastName'].errors" class="error-message">
+              <span *ngIf="f['lastName'].errors['required']">El apellido es requerido</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Email:</label>
+            <input type="email" formControlName="email">
+            <div *ngIf="submitted && f['email'].errors" class="error-message">
+              <span *ngIf="f['email'].errors['required']">El email es requerido</span>
+              <span *ngIf="f['email'].errors['email']">Email inválido</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Teléfono:</label>
+            <input type="tel" formControlName="phone">
+            <div *ngIf="submitted && f['phone'].errors" class="error-message">
+              <span *ngIf="f['phone'].errors['pattern']">Formato inválido (mínimo 9 dígitos)</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Mensaje:</label>
+            <textarea formControlName="message" rows="4"></textarea>
+            <div *ngIf="submitted && f['message'].errors" class="error-message">
+              <span *ngIf="f['message'].errors['required']">El mensaje es requerido</span>
+              <span *ngIf="f['message'].errors['minlength']">Mínimo 10 caracteres</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            Enviar (Reactive)
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card explanation-card">
+      <h2>📚 Diferencias entre Template-driven y Reactive Forms</h2>
+      <div class="comparison-grid">
+        <div class="comparison-item">
+          <h3>Template-driven</h3>
+          <ul>
+            <li>✅ Más simple para formularios básicos</li>
+            <li>✅ Usa ngModel y directivas</li>
+            <li>✅ Lógica en el template</li>
+            <li>❌ Menos control sobre validaciones</li>
+            <li>❌ Más difícil de testear</li>
+          </ul>
+        </div>
+        <div class="comparison-item">
+          <h3>Reactive Forms</h3>
+          <ul>
+            <li>✅ Más control y flexibilidad</li>
+            <li>✅ Lógica en el componente</li>
+            <li>✅ Fácil de testear</li>
+            <li>✅ Validaciones dinámicas</li>
+            <li>❌ Más código inicial</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

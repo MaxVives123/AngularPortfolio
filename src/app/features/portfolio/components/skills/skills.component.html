@@ -1,0 +1,59 @@
+<div class="skills-section">
+  <div class="section-intro card">
+    <h2>Habilidades Técnicas</h2>
+    <p>Tecnologías y herramientas con las que trabajo</p>
+  </div>
+
+  <div class="skills-grid">
+    <div *ngFor="let category of skillCategories" class="skill-category card">
+      <div class="category-header">
+        <span class="category-icon">{{ category.icon }}</span>
+        <h3>{{ category.name }}</h3>
+      </div>
+
+      <div class="skills-list">
+        <div *ngFor="let skill of category.skills" class="skill-item">
+          <div class="skill-info">
+            <span class="skill-name">{{ skill.name }}</span>
+            <span class="skill-level" [class]="getSkillLevelClass(skill.level)">
+              {{ skill.level }}%
+            </span>
+          </div>
+          <div class="skill-bar">
+            <div 
+              class="skill-progress" 
+              [style.width.%]="skill.level"
+              [class]="getSkillLevelClass(skill.level)">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="additional-skills card">
+    <h3>Competencias Adicionales</h3>
+    <div class="competencies-grid">
+      <div class="competency">
+        <span class="competency-icon">🎯</span>
+        <h4>Metodologías Ágiles</h4>
+        <p>Scrum, Kanban, Sprints</p>
+      </div>
+      <div class="competency">
+        <span class="competency-icon">🤝</span>
+        <h4>Trabajo en Equipo</h4>
+        <p>Colaboración, Code Review</p>
+      </div>
+      <div class="competency">
+        <span class="competency-icon">📚</span>
+        <h4>Aprendizaje Continuo</h4>
+        <p>Investigación, Adaptabilidad</p>
+      </div>
+      <div class="competency">
+        <span class="competency-icon">🎨</span>
+        <h4>UI/UX</h4>
+        <p>Diseño responsive, Accesibilidad</p>
+      </div>
+    </div>
+  </div>
+</div>

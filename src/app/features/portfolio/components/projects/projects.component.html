@@ -1,0 +1,42 @@
+<div class="projects-section">
+  <div class="section-intro card">
+    <h2>Proyectos Destacados</h2>
+    <p>Algunos de los proyectos en los que he trabajado</p>
+  </div>
+
+  <div class="projects-grid">
+    <div *ngFor="let project of projects" class="project-card card">
+      <div class="project-image">
+        <span class="project-icon">{{ project.image }}</span>
+        <span class="status-badge" [class]="getStatusBadgeClass(project.status)">
+          {{ getStatusText(project.status) }}
+        </span>
+      </div>
+
+      <div class="project-content">
+        <h3>{{ project.title }}</h3>
+        <p class="project-description">{{ project.description }}</p>
+
+        <div class="project-technologies">
+          <h5>Tecnologías:</h5>
+          <div class="tech-badges">
+            <span *ngFor="let tech of project.technologies" class="badge">{{ tech }}</span>
+          </div>
+        </div>
+
+        <div class="project-features">
+          <h5>Características:</h5>
+          <ul>
+            <li *ngFor="let feature of project.features">{{ feature }}</li>
+          </ul>
+        </div>
+
+        <div class="project-links">
+          <a *ngIf="project.github" [href]="project.github" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+            Ver en GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
